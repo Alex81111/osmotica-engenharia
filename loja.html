@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja Osmótica – Engenharia | Produtos e Equipamentos</title>
+<meta name="description" content="Loja Osmótica Engenharia: bombas dosadoras, condutivímetros, osmose reversa, abrandadores, desmineralização, filtros e mídias filtrantes. Solicite orçamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul-profundo:#0B4A8B; --azul:#1275C7; --ciano:#29B6E8;
+  --branco:#FFFFFF; --cinza:#F5F8FB; --texto:#0F2233;
+  --radius:16px; --maxw:1200px;
+  --grad-agua:linear-gradient(135deg,#0B4A8B 0%,#1275C7 55%,#29B6E8 100%);
+  --shadow:0 10px 30px rgba(11,74,139,.12);
+  --shadow-lg:0 24px 60px rgba(11,74,139,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--texto);background:var(--branco);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.15;letter-spacing:-.02em;color:var(--azul-profundo)}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-family:'Sora';font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);background:rgba(41,182,232,.12);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+
+/* BOTÕES */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Sora';font-weight:600;font-size:.95rem;padding:13px 24px;border-radius:999px;cursor:pointer;border:2px solid transparent;transition:.25s;white-space:nowrap}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.35)}
+.btn-wa:hover{background:#1eb857;transform:translateY(-2px)}
+.btn-primary{background:var(--grad-agua);color:#fff;box-shadow:0 8px 24px rgba(18,117,199,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(18,117,199,.5)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-outline{background:transparent;color:var(--azul);border-color:var(--azul)}
+.btn-outline:hover{background:var(--azul);color:#fff}
+.btn-sm{padding:10px 16px;font-size:.86rem}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:.35s;background:linear-gradient(rgba(6,17,38,.35),transparent)}
+header.scrolled{background:rgba(8,22,46,.92);backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(8,22,46,.28)}
+header .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:var(--maxw);margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-img{height:44px;width:auto;display:block}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+nav a{font-family:'Sora';font-weight:500;font-size:.92rem;color:#fff;text-shadow:0 1px 4px rgba(6,17,38,.5);position:relative;padding:4px 0;transition:.2s}
+nav a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--ciano);transition:.25s}
+nav a:hover::after,nav a.active::after{width:100%}
+nav a:hover,nav a.active{color:var(--ciano)}
+.header-cta{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
+.menu-btn span{width:26px;height:2.5px;background:#fff;border-radius:2px;transition:.3s}
+
+/* CARRINHO BOTÃO */
+.cart-btn{position:relative;background:var(--grad-agua);color:#fff;border:none;cursor:pointer;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(18,117,199,.35);transition:.25s}
+.cart-btn:hover{transform:translateY(-2px)}
+.cart-badge{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--ciano);color:#062a4a;font-family:'Sora';font-weight:700;font-size:.72rem;display:flex;align-items:center;justify-content:center;border:2px solid #fff;transform:scale(0);transition:.25s}
+.cart-badge.show{transform:scale(1)}
+
+/* HERO */
+.shop-hero{color:#fff;position:relative;overflow:hidden;padding:130px 0 80px;
+  background:linear-gradient(100deg,rgba(8,22,46,.92) 0%,rgba(18,117,199,.80) 45%,rgba(41,182,232,.45) 100%),url('assets/osmose-skid.webp') center/cover no-repeat}
+/* reforço de contraste atrás do bloco de texto (lado esquerdo) */
+.shop-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,46,.55) 0%,rgba(8,22,46,.18) 42%,transparent 62%);pointer-events:none}
+.shop-hero .wrap{position:relative;z-index:1}
+.shop-hero h1,.shop-hero p{text-shadow:0 2px 12px rgba(8,22,46,.45)}
+.shop-hero .eyebrow{background:rgba(255,255,255,.16);color:#eaf6ff}
+.shop-hero h1{color:#fff;font-size:clamp(1.9rem,4.6vw,3rem);font-weight:800;margin-bottom:14px;max-width:760px}
+.shop-hero p{color:#dcecfb;font-size:1.1rem;max-width:600px}
+.hero-badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-badges span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:9px 16px;border-radius:12px;font-size:.85rem;backdrop-filter:blur(6px)}
+
+/* TOOLBAR FILTROS */
+.toolbar{position:sticky;top:74px;z-index:800;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #e6eef6;padding:16px 0}
+.toolbar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:'Sora';font-weight:600;font-size:.84rem;padding:9px 16px;border-radius:999px;border:1.5px solid #d5e2ee;background:#fff;color:#4a6072;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--ciano);color:var(--azul)}
+.chip.active{background:var(--grad-agua);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(18,117,199,.3)}
+.search-box{position:relative;flex:1;min-width:220px;max-width:320px}
+.search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8aa2b5}
+.search-box input{width:100%;padding:12px 14px 12px 42px;border:1.5px solid #d5e2ee;border-radius:999px;font-family:'Inter';font-size:.94rem;color:var(--texto);background:#fbfdff;transition:.2s}
+.search-box input:focus{outline:none;border-color:var(--ciano);box-shadow:0 0 0 3px rgba(41,182,232,.15)}
+
+/* GRID PRODUTOS */
+.shop{padding:44px 0 80px}
+.result-info{color:#5a7082;font-size:.92rem;margin-bottom:22px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pcard{background:#fff;border:1px solid #e6eef6;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.3s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(41,182,232,.5)}
+.pcard .pimg{position:relative;aspect-ratio:4/3;background:var(--cinza);overflow:hidden}
+.pcard .pimg img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.pcard:hover .pimg img{transform:scale(1.06)}
+.pcard .ptag{position:absolute;top:12px;left:12px;font-family:'Sora';font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--azul);padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(11,74,139,.14)}
+.pbody{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.pbody h3{font-size:1.12rem;margin-bottom:8px}
+.pbody .pdesc{font-size:.9rem;color:#4a6072;margin-bottom:14px}
+.specs{list-style:none;display:grid;gap:7px;margin-bottom:16px}
+.specs li{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;border-bottom:1px dashed #e2ecf4;padding-bottom:6px}
+.specs li:last-child{border-bottom:none}
+.specs .k{color:#6a8092}.specs .v{font-family:'Sora';font-weight:600;color:var(--azul-profundo);text-align:right}
+.price-row{display:flex;align-items:baseline;gap:8px;margin:2px 0 16px;margin-top:auto}
+.price{font-family:'Sora';font-weight:700;font-size:1.25rem;color:var(--azul-profundo)}
+.price.consulta{font-size:1rem;color:var(--azul)}
+.price small{font-family:'Inter';font-weight:500;font-size:.78rem;color:#6a8092}
+.pactions{display:grid;grid-template-columns:1fr auto;gap:10px}
+.pactions .btn{width:100%}
+
+/* DRAWER CARRINHO */
+.overlay{position:fixed;inset:0;background:rgba(8,32,60,.55);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.3s;z-index:1100}
+.overlay.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:-460px;width:100%;max-width:420px;height:100%;background:#fff;z-index:1200;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(8,32,60,.3);transition:right .35s cubic-bezier(.22,.61,.36,1)}
+.drawer.open{right:0}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid #e6eef6}
+.drawer-head h2{font-size:1.25rem;display:flex;align-items:center;gap:10px}
+.drawer-head .count{font-family:'Sora';font-size:.8rem;font-weight:600;color:#fff;background:var(--azul);padding:2px 10px;border-radius:999px}
+.close-x{background:none;border:none;cursor:pointer;color:#5a7082;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.close-x:hover{background:var(--cinza);color:var(--azul-profundo)}
+.drawer-body{flex:1;overflow-y:auto;padding:14px 24px}
+.cart-empty{text-align:center;padding:60px 20px;color:#8aa2b5}
+.cart-empty svg{margin:0 auto 16px;color:#cddcea}
+.cart-empty p{font-size:.95rem}
+.citem{display:grid;grid-template-columns:70px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid #eef3f8;align-items:center}
+.citem img{width:70px;height:70px;border-radius:12px;object-fit:cover;background:var(--cinza)}
+.citem .cname{font-family:'Sora';font-weight:600;font-size:.92rem;color:var(--azul-profundo);line-height:1.3}
+.citem .cprice{font-size:.82rem;color:#5a7082;margin-top:2px}
+.qty{display:inline-flex;align-items:center;gap:0;margin-top:8px;border:1.5px solid #dde8f1;border-radius:999px;overflow:hidden}
+.qty button{width:28px;height:28px;background:#fff;border:none;cursor:pointer;color:var(--azul);font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:.2s}
+.qty button:hover{background:var(--cinza)}
+.qty span{min-width:30px;text-align:center;font-family:'Sora';font-weight:600;font-size:.86rem}
+.citem-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.citem .subtot{font-family:'Sora';font-weight:700;font-size:.92rem;color:var(--azul-profundo)}
+.rem{background:none;border:none;cursor:pointer;color:#b3c3d1;padding:4px;border-radius:6px;transition:.2s}
+.rem:hover{color:#e5484d;background:#fdeaea}
+.drawer-foot{border-top:1px solid #e6eef6;padding:20px 24px;background:var(--cinza)}
+.tot-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:.95rem;color:#4a6072}
+.tot-row.grand{margin:10px 0 16px}
+.tot-row.grand .lbl{font-family:'Sora';font-weight:600;color:var(--azul-profundo);font-size:1.05rem}
+.tot-row.grand .val{font-family:'Sora';font-weight:700;color:var(--azul-profundo);font-size:1.4rem}
+.foot-note{font-size:.76rem;color:#7a90a2;text-align:center;margin-top:10px}
+.drawer-foot .btn{width:100%}
+
+/* TOAST */
+.toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:1300;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.toast{background:var(--azul-profundo);color:#fff;padding:13px 22px;border-radius:12px;font-family:'Sora';font-weight:600;font-size:.9rem;box-shadow:0 12px 30px rgba(8,32,60,.35);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(20px);transition:.3s}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast svg{color:var(--ciano);flex-shrink:0}
+
+/* FOOTER */
+footer{background:#082a52;color:#a9c6e3;padding:56px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer .fdesc{margin-top:16px;font-size:.92rem;max-width:320px;color:#8fb0d0}
+footer h4{color:#fff;font-size:1rem;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer ul a{font-size:.92rem;transition:.2s}footer ul a:hover{color:var(--ciano)}
+.socials{display:flex;gap:12px;margin-top:16px}
+.socials a{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#cfe4f7;transition:.25s}
+.socials a:hover{background:var(--ciano);color:#082a52;transform:translateY(-3px)}
+.foot-bot{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.85rem;color:#7fa2c4}
+
+/* FLOAT WA */
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:900;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(37,211,102,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.wa-float:hover{transform:scale(1.08)}
+
+/* RESPONSIVO */
+@media(max-width:960px){.pgrid{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr;gap:34px}}
+@media(max-width:720px){
+  nav{position:fixed;top:0;right:-100%;height:100vh;width:82%;max-width:320px;background:#fff;flex-direction:column;padding:90px 30px;box-shadow:-10px 0 40px rgba(0,0,0,.15);transition:.35s;z-index:999}
+  nav.open{right:0}
+  nav a{color:var(--texto);text-shadow:none;font-size:1.08rem}
+  nav ul{flex-direction:column;gap:22px;align-items:flex-start}
+  .menu-btn{display:flex;z-index:1001}
+  .hdr-logo{height:42px!important}
+  .header-cta{gap:8px}
+  .cart-btn{width:44px;height:44px}
+  .shop-hero{padding-top:104px;padding-bottom:60px}
+  .shop-hero h1{font-size:clamp(1.55rem,7vw,2rem)}
+  .shop-hero p{font-size:1rem}
+  .hero-badges span{font-size:.8rem;padding:8px 13px}
+  /* toolbar: filtros com rolagem horizontal, busca full-width */
+  .toolbar{top:66px;padding:12px 0}
+  .toolbar .wrap{flex-direction:column;align-items:stretch;gap:12px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;-ms-overflow-style:none;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto}
+  .search-box{max-width:none;width:100%}
+  /* grid 1 coluna, toque confortável */
+  .pgrid{grid-template-columns:1fr;gap:20px}
+  .pactions .btn,.btn-sm{padding:13px 16px;font-size:.9rem}
+  .shop{padding:32px 0 64px}
+  /* carrinho ocupa quase toda a tela */
+  .drawer{max-width:90vw}
+}
+@media(max-width:420px){
+  .wa-float{width:52px;height:52px}
+  .shop-hero h1{font-size:clamp(1.45rem,7.4vw,1.8rem)}
+  .drawer{max-width:92vw}
+  .citem{grid-template-columns:58px 1fr auto;gap:10px}
+  .citem img{width:58px;height:58px}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- HEADER -->
+<header id="header">
+  <div class="bar">
+    <a class="logo" href="index.html" aria-label="Osmótica Engenharia - início">
+      <img class="hdr-logo" src="assets/logo-trans-web.png" alt="Osmótica" style="height:52px;width:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))">
+    </a>
+    <nav id="nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="loja.html" class="active" aria-current="page">Loja</a></li>
+        <li><a href="index.html#servicos">Serviços</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <button class="cart-btn" id="cartBtn" aria-label="Abrir carrinho" aria-haspopup="dialog">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-badge" id="cartBadge" aria-hidden="true">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="shop-hero">
+  <div class="wrap">
+    <span class="eyebrow">Loja Osmótica</span>
+    <h1>Produtos e equipamentos Osmótica</h1>
+    <p>Bombas dosadoras, instrumentação, sistemas de osmose reversa e mídias filtrantes — com engenharia responsável e suporte técnico especializado.</p>
+    <div class="hero-badges">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#29B6E8" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg> Orçamento pelo WhatsApp</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#29B6E8" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg> ART e suporte de engenharia</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#29B6E8" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg> Atuação em MS</span>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="wrap">
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrar por categoria">
+      <button class="chip active" data-cat="all">Todos</button>
+      <button class="chip" data-cat="Tratamento de Água">Tratamento de Água</button>
+      <button class="chip" data-cat="Hemodiálise">Hemodiálise</button>
+      <button class="chip" data-cat="Dosagem">Dosagem</button>
+      <button class="chip" data-cat="Instrumentação">Instrumentação</button>
+    </div>
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="search" placeholder="Buscar produto..." aria-label="Buscar produto">
+    </div>
+  </div>
+</div>
+
+<!-- GRID -->
+<main class="shop">
+  <div class="wrap">
+    <p class="result-info" id="resultInfo" aria-live="polite"></p>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</main>
+
+<!-- CARRINHO DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Carrinho de compras" aria-hidden="true">
+  <div class="drawer-head">
+    <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Seu carrinho <span class="count" id="drawerCount">0</span></h2>
+    <button class="close-x" id="closeDrawer" aria-label="Fechar carrinho">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot" hidden>
+    <div class="tot-row"><span>Itens com valor demo</span><span id="subtotVal">R$ 0,00</span></div>
+    <div class="tot-row grand"><span class="lbl">Total</span><span class="val" id="grandVal">R$ 0,00</span></div>
+    <button class="btn btn-wa" id="checkoutBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.2.2-.35.2-.65.05-1.75-.85-2.9-1.55-4.05-3.5-.3-.55.3-.5.9-1.7.1-.2.05-.4-.05-.55-.1-.15-.65-1.55-.9-2.15-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.1-.75.35-.25.3-1 .95-1 2.35s1.05 2.7 1.2 2.9c.15.2 2.05 3.15 5 4.4 1.85.8 2.6.85 3.55.7.55-.05 1.7-.7 1.95-1.35.25-.65.25-1.2.15-1.35-.1-.1-.3-.2-.6-.3M12 21.5a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.95.95-3.45-.25-.35A9.45 9.45 0 1 1 12 21.5m0-20.5A11 11 0 0 0 2.6 17.5L1 23l5.65-1.5A11 11 0 1 0 12 1"/></svg>
+      Finalizar pedido no WhatsApp
+    </button>
+    <p class="foot-note">Itens "Sob consulta" entram no pedido como solicitação de orçamento.</p>
+  </div>
+</aside>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+<a href="https://wa.me/5567992550660" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp Osmótica">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.2.2-.35.2-.65.05-1.75-.85-2.9-1.55-4.05-3.5-.3-.55.3-.5.9-1.7.1-.2.05-.4-.05-.55-.1-.15-.65-1.55-.9-2.15-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.1-.75.35-.25.3-1 .95-1 2.35s1.05 2.7 1.2 2.9c.15.2 2.05 3.15 5 4.4 1.85.8 2.6.85 3.55.7.55-.05 1.7-.7 1.95-1.35.25-.65.25-1.2.15-1.35-.1-.1-.3-.2-.6-.3M12 21.5a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.95.95-3.45-.25-.35A9.45 9.45 0 1 1 12 21.5m0-20.5A11 11 0 0 0 2.6 17.5L1 23l5.65-1.5A11 11 0 1 0 12 1"/></svg>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="logo" aria-label="Osmótica"><img src="assets/logo-trans-web.png" alt="Osmótica – Engenharia" style="height:60px;width:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))"></a>
+        <p class="fdesc">Engenharia &amp; Manutenção em tratamento de água, hemodiálise e engenharia clínica. Solução completa, do projeto à operação.</p>
+        <div class="socials">
+          <a href="https://wa.me/5567992550660" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.2.2-.35.2-.65.05-1.75-.85-2.9-1.55-4.05-3.5-.3-.55.3-.5.9-1.7.1-.2.05-.4-.05-.55-.1-.15-.65-1.55-.9-2.15-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.1-.75.35-.25.3-1 .95-1 2.35s1.05 2.7 1.2 2.9c.15.2 2.05 3.15 5 4.4 1.85.8 2.6.85 3.55.7.55-.05 1.7-.7 1.95-1.35.25-.65.25-1.2.15-1.35-.1-.1-.3-.2-.6-.3M12 21.5a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.95.95-3.45-.25-.35A9.45 9.45 0 1 1 12 21.5m0-20.5A11 11 0 0 0 2.6 17.5L1 23l5.65-1.5A11 11 0 1 0 12 1"/></svg></a>
+          <a href="https://instagram.com/osmotica.engenharia" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://youtube.com/@osmoticaengenharia" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.6-.46-5.3a2.75 2.75 0 0 0-1.94-1.94C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.46A2.75 2.75 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.75 2.75 0 0 0 1.94 1.94C5.1 19.7 12 19.7 12 19.7s6.9 0 8.6-.46a2.75 2.75 0 0 0 1.94-1.94C23 15.6 23 12 23 12M9.75 15.5v-7l6 3.5Z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="loja.html">Loja</a></li>
+          <li><a href="index.html#servicos">Serviços</a></li>
+          <li><a href="index.html#sobre">Portfólio</a></li>
+          <li><a href="index.html#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5567992550660">(67) 9255-0660</a></li>
+          <li><a href="https://wa.me/5567984586558">(67) 98458-6558</a></li>
+          <li><a href="mailto:contato@osmotica.com.br">contato@osmotica.com.br</a></li>
+          <li><a href="https://osmotica.com.br">osmotica.com.br</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Osmótica – Engenharia &amp; Manutenção. Todos os direitos reservados.</span>
+      <span>Loja demonstrativa · Pedidos via WhatsApp</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== DADOS DOS PRODUTOS ===== */
+var PRODUCTS=[
+  {id:"bomba-dosadora",nome:"Bomba Dosadora Eletromagnética",cat:"Dosagem",img:"assets/bomba-dosadora.png",
+   desc:"Dosagem precisa de cloro, anti-incrustante e correção de pH, com acionamento eletromagnético.",
+   specs:[["Vazão","1 – 20 L/h"],["Proteção","IP65"],["Cabeçote","Policarbonato"]],
+   preco:1890.00},
+  {id:"condutivimetro",nome:"Condutivímetro de Painel",cat:"Instrumentação",img:"assets/plc-hmi.webp",
+   desc:"Monitoramento contínuo da condutividade da água tratada, com saída para automação.",
+   specs:[["Faixa","0 – 2.000 µS/cm"],["Alimentação","220 V"],["Saída","4 – 20 mA"]],
+   preco:2450.00},
+  {id:"osmose-reversa",nome:"Sistema de Osmose Reversa",cat:"Tratamento de Água",img:"assets/osmose-skid.webp",
+   desc:"Skid em aço inox com membranas de alta rejeição, bombas e instrumentação para água ultrapura.",
+   specs:[["Estrutura","Skid inox"],["Membranas","Alta rejeição"],["Operação","Contínua"]],
+   preco:null},
+  {id:"abrandador",nome:"Sistema de Abrandamento",cat:"Tratamento de Água",img:"assets/tanque-painel.webp",
+   desc:"Redução de dureza da água, protegendo membranas e prolongando a vida útil do sistema.",
+   specs:[["Mídia","Resina catiônica"],["Válvula","Automática"],["Regeneração","Programável"]],
+   preco:null},
+  {id:"desmineralizacao",nome:"Sistema de Desmineralização",cat:"Tratamento de Água",img:"assets/planta.png",
+   desc:"Leitos de resina iônica para remoção de sais dissolvidos e condutividade controlada.",
+   specs:[["Processo","Troca iônica"],["Leitos","Catiônico + aniônico"],["Aplicação","Água de alta pureza"]],
+   preco:null},
+  {id:"filtro-carvao",nome:"Filtro de Carvão / Multimídia",cat:"Tratamento de Água",img:"assets/equip-01.png",
+   desc:"Pré-tratamento com remoção de cloro, sabor, odor e sólidos suspensos antes da osmose.",
+   specs:[["Mídia","Carvão ativado + multimídia"],["Tanque","Pressurizado"],["Retrolavagem","Sim"]],
+   preco:null},
+  {id:"osmose-portatil",nome:"Osmose Reversa Portátil",cat:"Hemodiálise",img:"assets/manutencao.png",
+   desc:"Unidade compacta de osmose para hemodiálise e contingência, fácil de transportar.",
+   specs:[["Uso","Hemodiálise / backup"],["Formato","Portátil"],["Conexão","Rápida"]],
+   preco:null},
+  {id:"kit-midias",nome:"Kit de Mídias Filtrantes",cat:"Tratamento de Água",img:"assets/produto-camada5.png",
+   desc:"Conjunto de mídias para reposição: carvão ativado, areia e resina para tratamento de água.",
+   specs:[["Composição","Carvão + areia + resina"],["Uso","Reposição"],["Embalagem","Sacos técnicos"]],
+   preco:340.00}
+];
+
+var WA_NUMBER="5567992550660";
+var STORAGE_KEY="osmotica_cart_v1";
+
+/* ===== ESTADO / STORAGE ===== */
+var cart={};
+try{cart=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch(e){cart={};}
+function saveCart(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(cart));}catch(e){}}
+function findProduct(id){for(var i=0;i<PRODUCTS.length;i++){if(PRODUCTS[i].id===id)return PRODUCTS[i];}return null;}
+function fmt(v){return "R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");}
+
+/* ===== RENDER GRID ===== */
+var pgrid=document.getElementById("pgrid"),resultInfo=document.getElementById("resultInfo");
+var curCat="all",curSearch="";
+
+function renderGrid(){
+  var q=curSearch.trim().toLowerCase();
+  var list=PRODUCTS.filter(function(p){
+    var okCat=curCat==="all"||p.cat===curCat;
+    var okSearch=!q||(p.nome+" "+p.cat+" "+p.desc).toLowerCase().indexOf(q)>-1;
+    return okCat&&okSearch;
+  });
+  resultInfo.textContent=list.length+(list.length===1?" produto encontrado":" produtos encontrados");
+  pgrid.innerHTML=list.map(function(p){
+    var precoHtml=p.preco==null
+      ? '<span class="price consulta">Sob consulta</span>'
+      : '<span class="price">'+fmt(p.preco)+'</span><small>valor demonstrativo</small>';
+    var addLabel=p.preco==null?"Adicionar (orçamento)":"Adicionar ao carrinho";
+    var specs=p.specs.map(function(s){return '<li><span class="k">'+s[0]+'</span><span class="v">'+s[1]+'</span></li>';}).join("");
+    return '<article class="pcard">'+
+      '<div class="pimg"><img src="'+p.img+'" alt="'+p.nome+'" loading="lazy"><span class="ptag">'+p.cat+'</span></div>'+
+      '<div class="pbody">'+
+        '<h3>'+p.nome+'</h3>'+
+        '<p class="pdesc">'+p.desc+'</p>'+
+        '<ul class="specs">'+specs+'</ul>'+
+        '<div class="price-row">'+precoHtml+'</div>'+
+        '<div class="pactions">'+
+          '<button class="btn btn-primary btn-sm" data-add="'+p.id+'" aria-label="'+addLabel+' - '+p.nome+'">'+
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Adicionar</button>'+
+          '<a class="btn btn-outline btn-sm" href="https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent("Olá! Quero ver detalhes do produto: "+p.nome)+'" target="_blank" rel="noopener" aria-label="Ver detalhes de '+p.nome+' no WhatsApp">Detalhes</a>'+
+        '</div>'+
+      '</div>'+
+    '</article>';
+  }).join("");
+  if(!list.length){
+    pgrid.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#8aa2b5;padding:40px 0">Nenhum produto encontrado. Tente outro filtro ou termo de busca.</p>';
+  }
+}
+
+/* ===== FILTROS / BUSCA ===== */
+document.getElementById("filters").addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b)return;
+  this.querySelectorAll(".chip").forEach(function(c){c.classList.remove("active");});
+  b.classList.add("active");curCat=b.dataset.cat;renderGrid();
+});
+document.getElementById("search").addEventListener("input",function(){curSearch=this.value;renderGrid();});
+
+/* ===== CARRINHO ===== */
+function totalItems(){var n=0;for(var k in cart){n+=cart[k];}return n;}
+function updateBadge(){
+  var n=totalItems();
+  var badge=document.getElementById("cartBadge");
+  badge.textContent=n;badge.classList.toggle("show",n>0);
+  document.getElementById("drawerCount").textContent=n;
+}
+
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1;saveCart();updateBadge();renderCart();
+  var p=findProduct(id);showToast("“"+p.nome+"” adicionado ao carrinho");
+}
+function changeQty(id,delta){
+  cart[id]=(cart[id]||0)+delta;
+  if(cart[id]<=0)delete cart[id];
+  saveCart();updateBadge();renderCart();
+}
+function removeItem(id){delete cart[id];saveCart();updateBadge();renderCart();}
+
+function renderCart(){
+  var body=document.getElementById("drawerBody"),foot=document.getElementById("drawerFoot");
+  var ids=Object.keys(cart);
+  if(!ids.length){
+    body.innerHTML='<div class="cart-empty"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><p>Seu carrinho está vazio.<br>Adicione produtos para solicitar um orçamento.</p></div>';
+    foot.hidden=true;return;
+  }
+  var subtotal=0;
+  body.innerHTML=ids.map(function(id){
+    var p=findProduct(id);if(!p)return"";
+    var qty=cart[id];
+    var lineHtml,subHtml;
+    if(p.preco==null){
+      lineHtml='<div class="cprice">Sob consulta</div>';
+      subHtml='<span class="subtot">Orçar</span>';
+    }else{
+      subtotal+=p.preco*qty;
+      lineHtml='<div class="cprice">'+fmt(p.preco)+' un.</div>';
+      subHtml='<span class="subtot">'+fmt(p.preco*qty)+'</span>';
+    }
+    return '<div class="citem">'+
+      '<img src="'+p.img+'" alt="'+p.nome+'">'+
+      '<div><div class="cname">'+p.nome+'</div>'+lineHtml+
+        '<div class="qty" role="group" aria-label="Quantidade de '+p.nome+'">'+
+          '<button data-dec="'+id+'" aria-label="Diminuir">−</button>'+
+          '<span aria-live="polite">'+qty+'</span>'+
+          '<button data-inc="'+id+'" aria-label="Aumentar">+</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="citem-right">'+subHtml+
+        '<button class="rem" data-rem="'+id+'" aria-label="Remover '+p.nome+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>'+
+      '</div>'+
+    '</div>';
+  }).join("");
+  foot.hidden=false;
+  document.getElementById("subtotVal").textContent=fmt(subtotal);
+  document.getElementById("grandVal").textContent=subtotal>0?fmt(subtotal):"Sob consulta";
+}
+
+/* delegação de cliques */
+document.addEventListener("click",function(e){
+  var add=e.target.closest("[data-add]");if(add){addToCart(add.dataset.add);return;}
+  var inc=e.target.closest("[data-inc]");if(inc){changeQty(inc.dataset.inc,1);return;}
+  var dec=e.target.closest("[data-dec]");if(dec){changeQty(dec.dataset.dec,-1);return;}
+  var rem=e.target.closest("[data-rem]");if(rem){removeItem(rem.dataset.rem);return;}
+});
+
+/* ===== DRAWER OPEN/CLOSE ===== */
+var drawer=document.getElementById("drawer"),overlay=document.getElementById("overlay");
+function openDrawer(){drawer.classList.add("open");overlay.classList.add("open");drawer.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.getElementById("closeDrawer").focus();}
+function closeDrawer(){drawer.classList.remove("open");overlay.classList.remove("open");drawer.setAttribute("aria-hidden","true");document.body.style.overflow="";document.getElementById("cartBtn").focus();}
+document.getElementById("cartBtn").addEventListener("click",openDrawer);
+document.getElementById("closeDrawer").addEventListener("click",closeDrawer);
+overlay.addEventListener("click",closeDrawer);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&drawer.classList.contains("open"))closeDrawer();});
+
+/* ===== CHECKOUT WHATSAPP ===== */
+document.getElementById("checkoutBtn").addEventListener("click",function(){
+  var ids=Object.keys(cart);if(!ids.length)return;
+  var linhas=["*Pedido / Orçamento — Loja Osmótica*",""];
+  var subtotal=0;
+  ids.forEach(function(id){
+    var p=findProduct(id);if(!p)return;
+    var qty=cart[id];
+    if(p.preco==null){
+      linhas.push("• "+qty+"x "+p.nome+" — Sob consulta");
+    }else{
+      subtotal+=p.preco*qty;
+      linhas.push("• "+qty+"x "+p.nome+" — "+fmt(p.preco)+" un. = "+fmt(p.preco*qty));
+    }
+  });
+  linhas.push("");
+  if(subtotal>0)linhas.push("Subtotal (itens com valor demo): "+fmt(subtotal));
+  linhas.push("Total de itens: "+totalItems());
+  linhas.push("");
+  linhas.push("Gostaria de finalizar/confirmar este pedido. Podem me passar prazo e condições?");
+  var url="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(linhas.join("\n"));
+  window.open(url,"_blank","noopener");
+});
+
+/* ===== TOAST ===== */
+var toastWrap=document.getElementById("toastWrap");
+function showToast(msg){
+  var t=document.createElement("div");t.className="toast";
+  t.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg><span>'+msg+'</span>';
+  toastWrap.appendChild(t);
+  requestAnimationFrame(function(){t.classList.add("show");});
+  setTimeout(function(){t.classList.remove("show");setTimeout(function(){t.remove();},300);},2200);
+}
+
+/* ===== MENU MOBILE ===== */
+var menuBtn=document.getElementById("menuBtn"),nav=document.getElementById("nav");
+menuBtn.addEventListener("click",function(){var open=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",open);});
+nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");menuBtn.setAttribute("aria-expanded",false);});});
+
+/* ===== HEADER SCROLL ===== */
+var header=document.getElementById("header");
+function onScroll(){header.classList.toggle("scrolled",window.scrollY>40);}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ===== INIT ===== */
+renderGrid();updateBadge();renderCart();
+</script>
+</body>
+</html>

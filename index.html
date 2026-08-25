@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osmótica – Engenharia | Tratamento de Água & Hemodiálise</title>
+<meta name="description" content="Osmótica Engenharia & Manutenção: osmose reversa, tratamento de água para hemodiálise, engenharia clínica, ART e manutenção especializada em MS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<style>
+:root{
+  --azul-profundo:#0B4A8B; --azul:#1275C7; --ciano:#29B6E8;
+  --branco:#FFFFFF; --cinza:#F5F8FB; --texto:#0F2233;
+  --radius:16px; --maxw:1200px;
+  --grad-agua:linear-gradient(135deg,#0B4A8B 0%,#1275C7 55%,#29B6E8 100%);
+  --shadow:0 10px 30px rgba(11,74,139,.12);
+  --shadow-lg:0 24px 60px rgba(11,74,139,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--texto);background:var(--branco);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.15;letter-spacing:-.02em;color:var(--azul-profundo)}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.eyebrow{display:inline-block;font-family:'Sora';font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);background:rgba(41,182,232,.12);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+/* Eyebrow do HERO: chip que abraça o texto, confortável ao quebrar linhas */
+.hero-eyebrow{color:#bff0ff;background:rgba(41,182,232,.2);text-align:center;line-height:1.35;padding:8px 16px;border-radius:18px;max-width:100%}
+.sec-title{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;margin-bottom:14px}
+.sec-sub{font-size:1.05rem;color:#43596b;max-width:640px;margin-bottom:44px}
+.center{text-align:center}.center .sec-sub{margin-left:auto;margin-right:auto}
+
+/* BOTÕES */
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:'Sora';font-weight:600;font-size:.98rem;padding:14px 26px;border-radius:999px;cursor:pointer;border:2px solid transparent;transition:.25s;white-space:nowrap}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.35)}
+.btn-wa:hover{background:#1eb857;transform:translateY(-2px)}
+.btn-primary{background:var(--grad-agua);color:#fff;box-shadow:0 8px 24px rgba(18,117,199,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(18,117,199,.5)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-outline{background:transparent;color:var(--azul);border-color:var(--azul)}
+.btn-outline:hover{background:var(--azul);color:#fff}
+
+/* HEADER — transparente sobre o hero, vira barra navy ao rolar */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:.3s;
+  background:linear-gradient(rgba(6,17,38,.35),transparent);
+  border-bottom:1px solid transparent}
+header .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:var(--maxw);margin:0 auto}
+header.scrolled{background:rgba(8,22,46,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.35);border-bottom-color:rgba(41,182,232,.28)}
+/* LOGO OFICIAL (imagem com fundo navy que se funde à barra) */
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo-img{height:48px;width:auto;max-width:100%;display:block;transition:.3s;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+header.scrolled .logo-img{height:44px}
+/* Footer (fundo escuro): logo direto */
+.logo-img-foot{height:64px;width:auto;max-width:100%;display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{font-family:'Sora';font-weight:500;font-size:.92rem;color:#fff;position:relative;padding:4px 0;transition:.2s;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+header.scrolled nav a{text-shadow:none}
+nav a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--ciano);transition:.25s}
+nav a:hover::after{width:100%}
+nav a:hover{color:var(--ciano)}
+.header-cta{display:flex;align-items:center;gap:14px}
+.menu-btn{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
+.menu-btn span{width:26px;height:2.5px;background:#fff;border-radius:2px;transition:.3s}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;padding-top:100px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url('assets/osmose-skid.webp') center/cover no-repeat}
+.hero-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(9,44,84,.94) 0%,rgba(11,74,139,.86) 45%,rgba(18,117,199,.72) 100%)}
+.hero-content{max-width:760px}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5.6vw,4rem);font-weight:800;margin-bottom:22px}
+.hero h1 .hl{background:linear-gradient(90deg,#29B6E8,#8fe0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.sub{font-size:1.2rem;color:#dcecfb;max-width:600px;margin-bottom:34px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+.selo{display:inline-flex;align-items:center;gap:11px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:12px 20px;border-radius:14px;backdrop-filter:blur(8px);font-size:.9rem}
+.selo svg{flex-shrink:0}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#bcd8f2;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* BARRA CONFIANÇA */
+.trust{background:linear-gradient(90deg,#0B4A8B 0%,#1275C7 60%,#29B6E8 100%);color:#fff;padding:34px 0}
+.trust .wrap{display:flex;align-items:center;justify-content:center;gap:14px 40px;flex-wrap:wrap}
+.trust .lbl{font-family:'Sora';font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#d6f3ff}
+.trust .brands{display:flex;gap:14px 34px;flex-wrap:wrap;align-items:center}
+.trust .brand{font-family:'Sora';font-weight:600;font-size:1.05rem;color:rgba(255,255,255,.82);letter-spacing:.02em}
+.trust .ms{margin-left:8px;padding:6px 16px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);border-radius:999px;font-size:.82rem;font-weight:600;color:#fff}
+
+/* CARDS GENÉRICOS */
+.grid{display:grid;gap:26px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid #e6eef6;border-radius:var(--radius);padding:32px 28px;box-shadow:var(--shadow);transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(41,182,232,.5)}
+.card .ico{width:56px;height:56px;border-radius:14px;background:var(--grad-agua);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:#fff}
+.card h3{font-size:1.18rem;margin-bottom:10px}
+.card p{font-size:.96rem;color:#4a6072}
+.cinza{background:var(--cinza)}
+
+/* LISTA CHECK */
+.checklist{list-style:none;display:grid;gap:14px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;font-size:1rem;color:#3a5060}
+.checklist li svg{flex-shrink:0;margin-top:3px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow-lg);width:100%;height:100%;object-fit:cover;max-height:480px}
+
+/* PRODUTOS */
+.prod{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.prod .card{padding:0;overflow:hidden}
+.prod .phead{background:var(--grad-agua);color:#fff;padding:26px 28px}
+.prod .phead h3{color:#fff;font-size:1.3rem}
+.prod .phead .sub{color:#dcefff;font-size:.9rem}
+.prod .pbody{padding:26px 28px}
+.spec{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed #dde8f1;font-size:.94rem}
+.spec:last-child{border-bottom:none}
+.spec .k{color:#5a7082;font-weight:500}.spec .v{font-family:'Sora';font-weight:600;color:var(--azul-profundo)}
+
+/* CARROSSEL */
+.carousel{position:relative;max-width:1000px;margin:0 auto;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);background:var(--azul-profundo)}
+.car-track{display:flex;transition:transform .6s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.car-slide{flex:0 0 100%;position:relative;aspect-ratio:16/9;background:var(--azul-profundo)}
+.car-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.car-cap{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(to top,rgba(9,44,84,.94),transparent);color:#fff;font-family:'Sora';font-weight:600;font-size:1.05rem;text-align:left}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.9);color:var(--azul-profundo);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:.25s;z-index:3}
+.car-btn:hover{background:#fff;transform:translateY(-50%) scale(1.08)}
+.car-prev{left:16px}.car-next{right:16px}
+.car-dots{display:flex;gap:9px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.car-dot{width:11px;height:11px;padding:0;border-radius:50%;border:none;background:#cfe0ee;cursor:pointer;transition:.28s}
+.car-dot:hover{background:var(--ciano)}
+.car-dot.active{background:var(--azul);width:30px;border-radius:6px}
+@media(max-width:600px){.car-btn{width:40px;height:40px}.car-cap{font-size:.92rem;padding:18px}}
+
+/* SOFTWARE */
+.software{background:var(--azul-profundo);color:#fff}
+.software .sec-title,.software h3{color:#fff}
+.software .sec-sub{color:#bcd8f2}
+.sw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sw-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:26px;transition:.3s}
+.sw-card:hover{background:rgba(41,182,232,.14);border-color:rgba(41,182,232,.4);transform:translateY(-4px)}
+.sw-card .ico{color:var(--ciano);margin-bottom:14px}
+.sw-card h3{font-size:1.08rem;margin-bottom:8px}
+.sw-card p{color:#bcd8f2;font-size:.92rem}
+
+/* DIFERENCIAIS */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+.step{text-align:center;position:relative}
+.step .num{width:52px;height:52px;border-radius:50%;background:var(--grad-agua);color:#fff;font-family:'Sora';font-weight:700;font-size:1.1rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 20px rgba(18,117,199,.35)}
+.step h4{font-size:1rem;margin-bottom:4px}
+.step p{font-size:.85rem;color:#5a7082}
+.step:not(:last-child)::after{content:'';position:absolute;top:26px;left:60%;width:80%;height:2px;background:linear-gradient(90deg,var(--ciano),transparent)}
+
+/* CTA FINAL */
+.cta-final{background:var(--grad-agua);color:#fff;position:relative;overflow:hidden}
+.cta-final::before{content:'';position:absolute;top:-40%;right:-10%;width:520px;height:520px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%);border-radius:50%}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;position:relative}
+.cta-final h2{color:#fff;font-size:clamp(1.8rem,4vw,2.6rem)}
+.cta-final .lead{color:#e3f1ff;font-size:1.1rem;margin:14px 0 28px}
+.contact-list{display:grid;gap:16px}
+.ci{display:flex;gap:14px;align-items:center;font-size:1.02rem}
+.ci .ico{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci a:hover{color:var(--ciano);text-decoration:underline}
+.form{background:#fff;border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-lg)}
+.form h3{margin-bottom:18px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.85rem;font-weight:600;color:var(--azul-profundo);margin-bottom:6px;font-family:'Sora'}
+.field input,.field textarea{width:100%;padding:13px 15px;border:1.5px solid #dde8f1;border-radius:12px;font-family:'Inter';font-size:.96rem;color:var(--texto);transition:.2s;background:#fbfdff}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--ciano);box-shadow:0 0 0 3px rgba(41,182,232,.15)}
+.field textarea{resize:vertical;min-height:96px}
+.form .btn{width:100%;justify-content:center}
+.form-ok{display:none;color:#1aa64b;font-weight:600;margin-top:14px;text-align:center}
+
+/* FOOTER */
+footer{background:#082a52;color:#a9c6e3;padding:56px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer .logo svg{height:36px}
+footer .fdesc{margin-top:16px;font-size:.92rem;max-width:320px;color:#8fb0d0}
+footer h4{color:#fff;font-size:1rem;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer ul a{font-size:.92rem;transition:.2s}footer ul a:hover{color:var(--ciano)}
+.socials{display:flex;gap:12px;margin-top:16px}
+.socials a{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#cfe4f7;transition:.25s}
+.socials a:hover{background:var(--ciano);color:#082a52;transform:translateY(-3px)}
+.foot-bot{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.85rem;color:#7fa2c4}
+
+/* FLOAT WA */
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:900;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(37,211,102,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.wa-float:hover{transform:scale(1.08)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* RESPONSIVO */
+@media(max-width:960px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .sw-grid,.steps{grid-template-columns:repeat(2,1fr)}
+  .split,.prod,.cta-grid,.foot-grid{grid-template-columns:1fr;gap:34px}
+  .step:not(:last-child)::after{display:none}
+}
+.nav-wa{display:none}
+.nav-backdrop{position:fixed;inset:0;background:rgba(6,17,38,.5);backdrop-filter:blur(2px);z-index:998;opacity:0;transition:.35s}
+.nav-backdrop.show{opacity:1}
+body.nav-open{overflow:hidden}
+
+@media(max-width:820px){
+  nav{position:fixed;top:0;right:-100%;height:100dvh;width:82%;max-width:330px;background:#fff;display:flex;flex-direction:column;justify-content:flex-start;padding:88px 26px 32px;box-shadow:-10px 0 40px rgba(0,0,0,.22);transition:right .35s cubic-bezier(.4,0,.2,1);z-index:999;overflow-y:auto;gap:8px}
+  nav.open{right:0}
+  nav ul{flex-direction:column;gap:4px;align-items:stretch;width:100%}
+  nav a,header:not(.scrolled) nav a{color:var(--texto);font-size:1.05rem;text-shadow:none;display:flex;align-items:center;min-height:48px;padding:6px 4px;border-bottom:1px solid #eef3f8}
+  nav a::after{display:none}
+  .nav-wa{display:inline-flex;justify-content:center;margin-top:20px;width:100%}
+  .menu-btn{display:flex;z-index:1001;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  .header-cta .btn-txt{display:none}
+  .header-cta .btn-wa{min-width:44px;min-height:44px;padding:11px 14px;justify-content:center}
+}
+@media(max-width:720px){
+  section{padding:58px 0}
+  .g3,.g2,.prod,.g4{grid-template-columns:1fr}
+  .sec-title{font-size:clamp(1.6rem,6vw,2.2rem)}
+  .split,.cta-grid{gap:28px}
+}
+@media(max-width:480px){
+  .wrap{padding:0 18px}
+  .hero{padding-top:96px}
+  .hero h1{font-size:clamp(1.9rem,8vw,2.4rem)}
+  .hero p.sub{font-size:1.05rem}
+  .hero-eyebrow{font-size:clamp(.6rem,2.7vw,.72rem);letter-spacing:.06em;display:block;width:-moz-fit-content;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:9px 16px}
+  .hero-ctas{flex-direction:column;gap:12px}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .selo{font-size:.82rem}
+  .card{padding:26px 22px}
+  .car-btn{width:40px;height:40px}
+  .wa-float{width:54px;height:54px;bottom:18px;right:18px}
+  .foot-bot{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="bar">
+    <a href="#top" class="logo" aria-label="Osmótica Engenharia e Manutenção - início">
+      <img src="assets/logo-trans-web.png" alt="Osmótica Engenharia e Manutenção" class="logo-img">
+    </a>
+    <nav id="nav" aria-label="Menu principal">
+      <ul>
+        <li><a href="#agua">Tratamento de Água</a></li>
+        <li><a href="#hemodialise">Hemodiálise</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="loja.html">Loja</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="https://wa.me/5567992550660" class="btn btn-wa nav-wa" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.2.2-.35.2-.65.05-1.75-.85-2.9-1.55-4.05-3.5-.3-.55.3-.5.9-1.7.1-.2.05-.4-.05-.55-.1-.15-.65-1.55-.9-2.15-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.1-.75.35-.25.3-1 .95-1 2.35s1.05 2.7 1.2 2.9c.15.2 2.05 3.15 5 4.4 1.85.8 2.6.85 3.55.7.55-.05 1.7-.7 1.95-1.35.25-.65.25-1.2.15-1.35-.1-.1-.3-.2-.6-.3M12 21.5a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.95.95-3.45-.25-.35A9.45 9.45 0 1 1 12 21.5m0-20.5A11 11 0 0 0 2.6 17.5L1 23l5.65-1.5A11 11 0 1 0 12 1"/></svg>
+        Falar no WhatsApp
+      </a>
+    </nav>
+    <div class="nav-backdrop" id="navBackdrop" hidden></div>
+    <div class="header-cta">
+      <a href="https://wa.me/5567992550660" class="btn btn-wa" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.2.2-.35.2-.65.05-1.75-.85-2.9-1.55-4.05-3.5-.3-.55.3-.5.9-1.7.1-.2.05-.4-.05-.55-.1-.15-.65-1.55-.9-2.15-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.1-.75.35-.25.3-1 .95-1 2.35s1.05 2.7 1.2 2.9c.15.2 2.05 3.15 5 4.4 1.85.8 2.6.85 3.55.7.55-.05 1.7-.7 1.95-1.35.25-.65.25-1.2.15-1.35-.1-.1-.3-.2-.6-.3M12 21.5a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.95.95-3.45-.25-.35A9.45 9.45 0 1 1 12 21.5m0-20.5A11 11 0 0 0 2.6 17.5L1 23l5.65-1.5A11 11 0 1 0 12 1"/></svg>
+        <span class="btn-txt">WhatsApp</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<a href="https://wa.me/5567992550660" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp Osmótica">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.2.2-.35.2-.65.05-1.75-.85-2.9-1.55-4.05-3.5-.3-.55.3-.5.9-1.7.1-.2.05-.4-.05-.55-.1-.15-.65-1.55-.9-2.15-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.1-.75.35-.25.3-1 .95-1 2.35s1.05 2.7 1.2 2.9c.15.2 2.05 3.15 5 4.4 1.85.8 2.6.85 3.55.7.55-.05 1.7-.7 1.95-1.35.25-.65.25-1.2.15-1.35-.1-.1-.3-.2-.6-.3M12 21.5a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.95.95-3.45-.25-.35A9.45 9.45 0 1 1 12 21.5m0-20.5A11 11 0 0 0 2.6 17.5L1 23l5.65-1.5A11 11 0 1 0 12 1"/></svg>
+</a>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="Planta de osmose reversa em aço inox"></div>
+  <div class="hero-overlay"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="eyebrow hero-eyebrow">Tratamento de Água • Hemodiálise • Engenharia Clínica</span>
+      <h1>Água <span class="hl">pura e segura</span> onde a vida não pode esperar</h1>
+      <p class="sub">Projetamos, executamos e mantemos sistemas de osmose reversa e tratamento de água de alta pureza para clínicas de hemodiálise, hospitais e indústria — com engenharia responsável e ART emitida.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/5567992550660" class="btn btn-wa" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.2.2-.35.2-.65.05-1.75-.85-2.9-1.55-4.05-3.5-.3-.55.3-.5.9-1.7.1-.2.05-.4-.05-.55-.1-.15-.65-1.55-.9-2.15-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.1-.75.35-.25.3-1 .95-1 2.35s1.05 2.7 1.2 2.9c.15.2 2.05 3.15 5 4.4 1.85.8 2.6.85 3.55.7.55-.05 1.7-.7 1.95-1.35.25-.65.25-1.2.15-1.35-.1-.1-.3-.2-.6-.3M12 21.5a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.95.95-3.45-.25-.35A9.45 9.45 0 1 1 12 21.5m0-20.5A11 11 0 0 0 2.6 17.5L1 23l5.65-1.5A11 11 0 1 0 12 1"/></svg>
+          Falar com engenheiro
+        </a>
+        <a href="#contato" class="btn btn-ghost">Solicitar diagnóstico</a>
+      </div>
+      <div class="selo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#29B6E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span><strong>ART emitida</strong> por engenheiro responsável &nbsp;·&nbsp; Normas eletromédicas</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ Role para conhecer</div>
+</section>
+
+<!-- BARRA CONFIANÇA -->
+<div class="trust">
+  <div class="wrap">
+    <span class="lbl">Atendemos equipamentos</span>
+    <div class="brands">
+      <span class="brand">Gambro</span><span class="brand">Baxter</span><span class="brand">Nipro</span><span class="brand">Toray</span><span class="brand">Fresenius</span>
+    </div>
+    <span class="ms">📍 Atuação em MS</span>
+  </div>
+</div>
+
+<!-- TRATAMENTO DE ÁGUA -->
+<section id="agua" class="center">
+  <div class="wrap">
+    <span class="eyebrow reveal">Tratamento de Água</span>
+    <h2 class="sec-title reveal">Alta pureza, do projeto à operação</h2>
+    <p class="sec-sub reveal">Soluções dimensionadas por engenharia para garantir água dentro dos padrões exigidos por normas — hemodiálise, farmacêutico e industrial.</p>
+    <div class="grid g4" style="text-align:left">
+      <div class="card reveal">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
+        <h3>Osmose Reversa</h3>
+        <p>Skids em aço inox com membranas de alta rejeição, bombas e instrumentação para água ultrapura e contínua.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/><circle cx="7" cy="7" r="1.4" fill="currentColor"/><circle cx="14" cy="17" r="1.4" fill="currentColor"/></svg></div>
+        <h3>Desmineralização</h3>
+        <p>Leitos de resina iônica para remoção de sais dissolvidos e condutividade controlada.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10Z"/></svg></div>
+        <h3>Abrandadores</h3>
+        <p>Redução de dureza, proteção de membranas e prolongamento da vida útil do sistema.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16l-6 8v6l-4 2v-8Z"/></svg></div>
+        <h3>Filtração</h3>
+        <p>Pré-tratamento com filtros multimídia, carvão ativado e cartuchos de segurança.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEMODIÁLISE -->
+<section id="hemodialise" class="cinza">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow reveal">Hemodiálise & Engenharia Clínica</span>
+      <h2 class="sec-title reveal">Manutenção crítica com resposta 24h</h2>
+      <p class="sec-sub reveal">Cuidamos de todo o parque de água tratada e dos equipamentos de diálise, com foco em segurança do paciente e disponibilidade.</p>
+      <ul class="checklist">
+        <li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1275C7" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg><span><strong>Manutenção preventiva e corretiva</strong> de sistemas e máquinas de diálise.</span></li>
+        <li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1275C7" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg><span><strong>Locação</strong> de máquinas e osmose portátil para contingência.</span></li>
+        <li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1275C7" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg><span><strong>Reprocessadoras</strong> Saubern e Vexer — instalação e manutenção.</span></li>
+        <li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1275C7" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg><span><strong>Segurança elétrica e calibração</strong> conforme normas eletromédicas.</span></li>
+        <li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1275C7" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg><span><strong>Emergência 24h</strong> — equipe técnica pronta para atender.</span></li>
+      </ul>
+    </div>
+    <img src="assets/tanque-painel.webp" alt="Tanque de água tratada com painel de controle em sala técnica" class="reveal" loading="lazy">
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="center">
+  <div class="wrap">
+    <span class="eyebrow reveal">Serviços Especializados</span>
+    <h2 class="sec-title reveal">Engenharia completa em cada etapa</h2>
+    <p class="sec-sub reveal">Da adequação normativa à validação laboratorial, com documentação técnica e rastreabilidade.</p>
+    <div class="grid g3" style="text-align:left">
+      <div class="card reveal"><div class="ico">🛠️</div><h3>Retrofit & Adequação</h3><p>Modernização de sistemas existentes e adequação às exigências normativas vigentes.</p></div>
+      <div class="card reveal"><div class="ico">📄</div><h3>ART</h3><p>Anotação de Responsabilidade Técnica emitida por engenheiro responsável.</p></div>
+      <div class="card reveal"><div class="ico">🔬</div><h3>Validação Laboratorial</h3><p>Coleta e análise da água com boletim analítico para conformidade.</p></div>
+      <div class="card reveal"><div class="ico">🧪</div><h3>Desinfecção Química</h3><p>Sanitização de sistemas de distribuição e reservatórios com protocolo.</p></div>
+      <div class="card reveal"><div class="ico">💧</div><h3>Limpeza de Membranas</h3><p>Limpeza química (CIP) para recuperar a performance das membranas de osmose.</p></div>
+      <div class="card reveal"><div class="ico">⚙️</div><h3>Decapagem & Mídias</h3><p>Decapagem de inox, troca de mídias filtrantes e visita técnica com boletim.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section class="cinza">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow reveal">Produtos</span>
+    <h2 class="sec-title reveal">Equipamentos de dosagem e monitoramento</h2>
+    <p class="sec-sub reveal">Componentes robustos para automação e controle de qualidade da água.</p></div>
+    <div class="prod">
+      <div class="card reveal">
+        <div class="phead"><h3>Bombas Dosadoras Eletromagnéticas</h3><div class="sub">Dosagem precisa de produtos químicos</div></div>
+        <div class="pbody">
+          <div class="spec"><span class="k">Vazão</span><span class="v">1 – 20 L/h</span></div>
+          <div class="spec"><span class="k">Proteção</span><span class="v">IP65</span></div>
+          <div class="spec"><span class="k">Cabeçote</span><span class="v">Policarbonato</span></div>
+          <div class="spec"><span class="k">Aplicação</span><span class="v">Cloro, anti-incrustante, pH</span></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="phead"><h3>Condutivímetros de Painel</h3><div class="sub">Monitoramento contínuo da condutividade</div></div>
+        <div class="pbody">
+          <div class="spec"><span class="k">Faixa</span><span class="v">0 – 2.000 µS/cm</span></div>
+          <div class="spec"><span class="k">Alimentação</span><span class="v">220 V</span></div>
+          <div class="spec"><span class="k">Saída</span><span class="v">4 – 20 mA</span></div>
+          <div class="spec"><span class="k">Montagem</span><span class="v">Painel</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="sobre" class="center">
+  <div class="wrap">
+    <span class="eyebrow reveal">Portfólio</span>
+    <h2 class="sec-title reveal">Nossas plantas e nossa estrutura</h2>
+    <p class="sec-sub reveal">Projetos reais executados com padrão de engenharia e acabamento em aço inox.</p>
+    <div class="carousel reveal" id="carousel" aria-roledescription="carrossel" aria-label="Portfólio de projetos Osmótica">
+      <div class="car-track" id="carTrack">
+        <div class="car-slide"><img src="assets/osmose-skid.webp" alt="Skid de osmose reversa em aço inox instalado" loading="lazy"><div class="car-cap">Skid de osmose reversa — aço inox</div></div>
+        <div class="car-slide"><img src="assets/planta.png" alt="Planta / estação de tratamento de água projetada pela Osmótica" loading="lazy"><div class="car-cap">Estação de tratamento de água</div></div>
+        <div class="car-slide"><img src="assets/tanque-painel.webp" alt="Tanque de água tratada e painel de controle" loading="lazy"><div class="car-cap">Tanque de água tratada + painel</div></div>
+        <div class="car-slide"><img src="assets/plc-hmi.webp" alt="Painel com CLP e IHM Unitronics, acesso restrito" loading="lazy"><div class="car-cap">Automação CLP + IHM</div></div>
+        <div class="car-slide"><img src="assets/manutencao.png" alt="Serviço de manutenção especializada em equipamentos" loading="lazy"><div class="car-cap">Manutenção especializada</div></div>
+        <div class="car-slide"><img src="assets/equip-01.png" alt="Equipamento de tratamento de água Osmótica" loading="lazy"><div class="car-cap">Equipamentos de tratamento</div></div>
+        <div class="car-slide"><img src="assets/fachada.jpg" alt="Fachada da empresa Osmótica com letreiro" loading="lazy"><div class="car-cap">Sede Osmótica</div></div>
+        <div class="car-slide"><img src="assets/frota.webp" alt="Caminhonete da frota Osmótica com logotipo" loading="lazy"><div class="car-cap">Frota de atendimento</div></div>
+      </div>
+      <button class="car-btn car-prev" id="carPrev" aria-label="Slide anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="car-btn car-next" id="carNext" aria-label="Próximo slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    <div class="car-dots" id="carDots" role="tablist" aria-label="Selecionar slide"></div>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<section class="software">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow reveal" style="background:rgba(41,182,232,.18);color:#bff0ff">Tecnologia</span>
+    <h2 class="sec-title reveal">Software de Gestão de Ativos Clínicos</h2>
+    <p class="sec-sub reveal">Plataforma web e mobile para controle total do parque de equipamentos e da manutenção.</p></div>
+    <div class="sw-grid">
+      <div class="sw-card reveal"><div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Web & Mobile</h3><p>Acesso de qualquer lugar, em tempo real, por computador ou celular.</p></div>
+      <div class="sw-card reveal"><div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4 12H2M22 12h-2"/><circle cx="12" cy="12" r="5"/></svg></div><h3>Chamados</h3><p>Abertura, priorização e acompanhamento de ordens de serviço.</p></div>
+      <div class="sw-card reveal"><div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div><h3>Rastreabilidade</h3><p>Histórico completo de intervenções, laudos e calibrações por ativo.</p></div>
+      <div class="sw-card reveal"><div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7 12 3 4 7l8 4 8-4ZM4 7v10l8 4 8-4V7"/></svg></div><h3>Estoque</h3><p>Controle de peças e consumíveis com alertas de reposição.</p></div>
+      <div class="sw-card reveal"><div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Ciclo de Vida</h3><p>Gestão do ativo da aquisição ao descarte, com indicadores.</p></div>
+      <div class="sw-card reveal"><div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9l8-5 8 5v10"/><path d="M4 19h16M9 19v-6h6v6"/></svg></div><h3>Conformidade</h3><p>Documentação organizada para auditorias e vigilância sanitária.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="center">
+  <div class="wrap">
+    <span class="eyebrow reveal">Por que a Osmótica</span>
+    <h2 class="sec-title reveal">Uma solução completa, de ponta a ponta</h2>
+    <p class="sec-sub reveal">Engenharia responsável, atendimento a normas eletromédicas e um único parceiro para todo o ciclo.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h4>Análise</h4><p>Diagnóstico técnico da água e do sistema.</p></div>
+      <div class="step reveal"><div class="num">2</div><h4>Projeto</h4><p>Dimensionamento por engenharia dedicada.</p></div>
+      <div class="step reveal"><div class="num">3</div><h4>ART</h4><p>Responsabilidade técnica formalizada.</p></div>
+      <div class="step reveal"><div class="num">4</div><h4>Execução</h4><p>Instalação com padrão inox e automação.</p></div>
+      <div class="step reveal"><div class="num">5</div><h4>Manutenção</h4><p>Suporte contínuo e emergência 24h.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO / MAPA -->
+<section id="localizacao" class="cinza">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow reveal">Localização</span>
+    <h2 class="sec-title reveal">Onde estamos</h2>
+    <p class="sec-sub reveal">Atuação em todo o Mato Grosso do Sul, com base em Campo Grande/MS.</p></div>
+    <div class="split" style="align-items:stretch">
+      <div class="card reveal" style="display:flex;flex-direction:column;justify-content:center">
+        <div class="ci" style="margin-bottom:18px;color:var(--texto)">
+          <div class="ico" style="background:var(--grad-agua);color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div><strong>Campo Grande – Mato Grosso do Sul</strong><br><span style="color:#5a7082;font-size:.92rem">Endereço exato sob consulta pelos nossos contatos.</span></div>
+        </div>
+        <div class="ci" style="margin-bottom:22px;color:var(--texto)">
+          <div class="ico" style="background:rgba(41,182,232,.14);color:var(--azul)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div>Atendimento comercial em horário comercial &nbsp;·&nbsp; <strong>Emergência 24h</strong></div>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Osm%C3%B3tica%20Engenharia%2C%20Campo%20Grande%20-%20MS" class="btn btn-primary" target="_blank" rel="noopener" style="align-self:flex-start">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Como chegar
+        </a>
+      </div>
+      <div class="reveal" style="border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);min-height:360px">
+        <iframe src="https://www.google.com/maps?q=Osm%C3%B3tica%20Engenharia%2C%20Campo%20Grande%20-%20MS&output=embed" title="Mapa da localização da Osmótica Engenharia em Campo Grande, MS" width="100%" height="360" style="border:0;display:block;width:100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL + CONTATO -->
+<section id="contato" class="cta-final">
+  <div class="wrap cta-grid">
+    <div>
+      <span class="eyebrow reveal" style="background:rgba(255,255,255,.18);color:#fff">Fale conosco</span>
+      <h2 class="reveal">Vamos garantir a pureza da sua água</h2>
+      <p class="lead reveal">Solicite um diagnóstico técnico sem compromisso. Nossa equipe de engenharia responde rápido.</p>
+      <div class="contact-list">
+        <div class="ci reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.2.2-.35.2-.65.05-1.75-.85-2.9-1.55-4.05-3.5-.3-.55.3-.5.9-1.7.1-.2.05-.4-.05-.55-.1-.15-.65-1.55-.9-2.15-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.1-.75.35-.25.3-1 .95-1 2.35s1.05 2.7 1.2 2.9c.15.2 2.05 3.15 5 4.4 1.85.8 2.6.85 3.55.7.55-.05 1.7-.7 1.95-1.35.25-.65.25-1.2.15-1.35-.1-.1-.3-.2-.6-.3"/></svg></div><div><a href="https://wa.me/5567992550660" target="_blank" rel="noopener">(67) 9255-0660</a> &nbsp;·&nbsp; <a href="https://wa.me/5567984586558" target="_blank" rel="noopener">(67) 98458-6558</a></div></div>
+        <div class="ci reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><a href="mailto:contato@osmotica.com.br">contato@osmotica.com.br</a></div></div>
+        <div class="ci reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><a href="https://osmotica.com.br" target="_blank" rel="noopener">osmotica.com.br</a> &nbsp;·&nbsp; <a href="https://instagram.com/osmotica.engenharia" target="_blank" rel="noopener">@osmotica.engenharia</a></div></div>
+      </div>
+    </div>
+    <form class="form reveal" id="leadForm" novalidate>
+      <h3>Solicitar diagnóstico</h3>
+      <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" type="text" required placeholder="Seu nome"></div>
+      <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required placeholder="voce@empresa.com"></div>
+      <div class="field"><label for="tel">Telefone</label><input id="tel" name="tel" type="tel" required placeholder="(67) 90000-0000"></div>
+      <div class="field"><label for="msg">Mensagem</label><textarea id="msg" name="msg" placeholder="Conte sobre sua necessidade..."></textarea></div>
+      <button type="submit" class="btn btn-primary">Enviar solicitação</button>
+      <p class="form-ok" id="formOk" role="status" aria-live="polite">✓ Recebido! Retornaremos em breve.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo" aria-label="Osmótica"><img src="assets/logo-trans-web.png" alt="Osmótica Engenharia e Manutenção" class="logo-img-foot"></a>
+        <p class="fdesc">Engenharia &amp; Manutenção em tratamento de água, hemodiálise e engenharia clínica. Solução completa, do projeto à operação.</p>
+        <div class="socials">
+          <a href="https://wa.me/5567992550660" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.2.2-.35.2-.65.05-1.75-.85-2.9-1.55-4.05-3.5-.3-.55.3-.5.9-1.7.1-.2.05-.4-.05-.55-.1-.15-.65-1.55-.9-2.15-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.1-.75.35-.25.3-1 .95-1 2.35s1.05 2.7 1.2 2.9c.15.2 2.05 3.15 5 4.4 1.85.8 2.6.85 3.55.7.55-.05 1.7-.7 1.95-1.35.25-.65.25-1.2.15-1.35-.1-.1-.3-.2-.6-.3M12 21.5a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.95.95-3.45-.25-.35A9.45 9.45 0 1 1 12 21.5m0-20.5A11 11 0 0 0 2.6 17.5L1 23l5.65-1.5A11 11 0 1 0 12 1"/></svg></a>
+          <a href="https://instagram.com/osmotica.engenharia" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://youtube.com/@osmoticaengenharia" target="_blank" rel="noopener" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.6-.46-5.3a2.75 2.75 0 0 0-1.94-1.94C18.9 4.3 12 4.3 12 4.3s-6.9 0-8.6.46A2.75 2.75 0 0 0 1.46 6.7C1 8.4 1 12 1 12s0 3.6.46 5.3a2.75 2.75 0 0 0 1.94 1.94C5.1 19.7 12 19.7 12 19.7s6.9 0 8.6-.46a2.75 2.75 0 0 0 1.94-1.94C23 15.6 23 12 23 12M9.75 15.5v-7l6 3.5Z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#agua">Tratamento de Água</a></li>
+          <li><a href="#hemodialise">Hemodiálise</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#sobre">Portfólio</a></li>
+          <li><a href="loja.html">Loja</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5567992550660">(67) 9255-0660</a></li>
+          <li><a href="https://wa.me/5567984586558">(67) 98458-6558</a></li>
+          <li><a href="mailto:contato@osmotica.com.br">contato@osmotica.com.br</a></li>
+          <li><a href="https://osmotica.com.br">osmotica.com.br</a></li>
+          <li>YouTube: Osmótica Engenharia</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Osmótica – Engenharia &amp; Manutenção. Todos os direitos reservados.</span>
+      <span>CNPJ sob consulta</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Header sombra ao rolar
+var header=document.getElementById('header');
+window.addEventListener('scroll',function(){
+  header.classList.toggle('scrolled',window.scrollY>30);
+},{passive:true});
+
+// Menu mobile (drawer + backdrop + trava de scroll)
+var menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav'),backdrop=document.getElementById('navBackdrop');
+function openMenu(){
+  nav.classList.add('open');backdrop.hidden=false;
+  requestAnimationFrame(function(){backdrop.classList.add('show');});
+  document.body.classList.add('nav-open');
+  menuBtn.setAttribute('aria-expanded','true');menuBtn.setAttribute('aria-label','Fechar menu');
+}
+function closeMenu(){
+  nav.classList.remove('open');backdrop.classList.remove('show');
+  document.body.classList.remove('nav-open');
+  menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Abrir menu');
+  setTimeout(function(){if(!nav.classList.contains('open'))backdrop.hidden=true;},350);
+}
+menuBtn.addEventListener('click',function(){nav.classList.contains('open')?closeMenu():openMenu();});
+backdrop.addEventListener('click',closeMenu);
+nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open'))closeMenu();});
+
+// Reveal on scroll
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4*.06)+'s';io.observe(el);});
+
+// Carrossel
+(function(){
+  var track=document.getElementById('carTrack');
+  if(!track)return;
+  var slides=Array.prototype.slice.call(track.children);
+  var dotsWrap=document.getElementById('carDots');
+  var i=0,n=slides.length,timer=null,DELAY=4800;
+  // dots
+  slides.forEach(function(_,idx){
+    var d=document.createElement('button');
+    d.className='car-dot'+(idx===0?' active':'');
+    d.setAttribute('role','tab');
+    d.setAttribute('aria-label','Ir para o slide '+(idx+1));
+    d.addEventListener('click',function(){go(idx);reset();});
+    dotsWrap.appendChild(d);
+  });
+  var dots=Array.prototype.slice.call(dotsWrap.children);
+  function go(k){
+    i=(k+n)%n;
+    track.style.transform='translateX(-'+(i*100)+'%)';
+    dots.forEach(function(d,x){d.classList.toggle('active',x===i);d.setAttribute('aria-selected',x===i);});
+  }
+  function next(){go(i+1);}function prev(){go(i-1);}
+  function start(){timer=setInterval(next,DELAY);}
+  function stop(){clearInterval(timer);}
+  function reset(){stop();start();}
+  document.getElementById('carNext').addEventListener('click',function(){next();reset();});
+  document.getElementById('carPrev').addEventListener('click',function(){prev();reset();});
+  var car=document.getElementById('carousel');
+  car.addEventListener('mouseenter',stop);
+  car.addEventListener('mouseleave',start);
+  // swipe / touch
+  var x0=null;
+  car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;stop();},{passive:true});
+  car.addEventListener('touchend',function(e){
+    if(x0===null)return;
+    var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>40){dx<0?next():prev();}
+    x0=null;start();
+  },{passive:true});
+  // teclado
+  car.setAttribute('tabindex','0');
+  car.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){next();reset();}
+    if(e.key==='ArrowLeft'){prev();reset();}
+  });
+  start();
+})();
+
+// Form (demo)
+document.getElementById('leadForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){this.reportValidity();return;}
+  document.getElementById('formOk').style.display='block';
+  this.reset();
+});
+</script>
+</body>
+</html>
