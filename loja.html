@@ -75,7 +75,7 @@ nav a:hover,nav a.active{color:var(--ciano)}
 
 /* TOOLBAR FILTROS */
 .toolbar{position:sticky;top:74px;z-index:800;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #e6eef6;padding:16px 0}
-.toolbar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.toolbar .wrap{display:flex;flex-direction:column;align-items:stretch;gap:14px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .chip{font-family:'Sora';font-weight:600;font-size:.84rem;padding:9px 16px;border-radius:999px;border:1.5px solid #d5e2ee;background:#fff;color:#4a6072;cursor:pointer;transition:.2s}
 .chip:hover{border-color:var(--ciano);color:var(--azul)}
@@ -88,7 +88,7 @@ nav a:hover,nav a.active{color:var(--ciano)}
 .search-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;border-radius:999px;background:var(--grad-agua,linear-gradient(135deg,#0B4A8B,#1275C7));color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(18,117,199,.35);transition:.2s}
 .search-btn:hover{filter:brightness(.92);box-shadow:0 6px 16px rgba(18,117,199,.45)}
 .search-btn:active{transform:translateY(-50%) scale(.95)}
-.search-contact{display:flex;align-items:center;gap:18px;flex:1;justify-content:flex-end}
+.search-contact{display:flex;align-items:center;gap:18px;width:100%;justify-content:space-between}
 .toolbar-contacts{display:flex;gap:10px;flex-shrink:0}
 .tb-contact{display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 14px;border:1.5px solid #d5e2ee;border-radius:14px;background:#fff;text-decoration:none;transition:.2s}
 .tb-contact:hover{border-color:var(--ciano);box-shadow:0 4px 14px rgba(18,117,199,.12)}
@@ -105,10 +105,15 @@ nav a:hover,nav a.active{color:var(--ciano)}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .pcard{background:#fff;border:1px solid #e6eef6;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.3s;display:flex;flex-direction:column}
 .pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(41,182,232,.5)}
-.pcard .pimg{position:relative;aspect-ratio:4/3;background:var(--cinza);overflow:hidden}
-.pcard .pimg img{width:100%;height:100%;object-fit:cover;transition:.5s}
-.pcard:hover .pimg img{transform:scale(1.06)}
-.pcard .ptag{position:absolute;top:12px;left:12px;font-family:'Sora';font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--azul);padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(11,74,139,.14)}
+.pcard .pimg{position:relative;height:200px;background:var(--cinza);overflow:hidden}
+.pcard .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.pcard:hover .pimg img{transform:scale(1.07)}
+.pcard .ptag{position:absolute;top:12px;left:12px;font-family:'Sora';font-weight:700;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.94);color:var(--azul);padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(11,74,139,.18);border-left:3px solid var(--azul)}
+.ptag--osmose-reversa{color:#0e7ea3;border-left-color:var(--ciano,#29B6E8)}
+.ptag--tratamento-de-agua{color:#1275C7;border-left-color:#1275C7}
+.ptag--dosagem{color:#0B4A8B;border-left-color:#0B4A8B}
+.ptag--instrumentacao{color:#5a7082;border-left-color:#7d96aa}
+.ptag--hemodialise{color:#0f8f86;border-left-color:#14b8a6}
 .pbody{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
 .pbody h3{font-size:1.12rem;margin-bottom:8px}
 .pbody .pdesc{font-size:.9rem;color:#4a6072;margin-bottom:14px}
@@ -120,8 +125,25 @@ nav a:hover,nav a.active{color:var(--ciano)}
 .price{font-family:'Sora';font-weight:700;font-size:1.25rem;color:var(--azul-profundo)}
 .price.consulta{font-size:1rem;color:var(--azul)}
 .price small{font-family:'Inter';font-weight:500;font-size:.78rem;color:#6a8092}
-.pactions{display:grid;grid-template-columns:1fr auto;gap:10px}
+.pactions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .pactions .btn{width:100%}
+/* MODAL DETALHES */
+.pmodal{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,32,60,.6);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.28s}
+.pmodal.open{opacity:1;visibility:visible}
+.pmodal-box{position:relative;background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(8,32,60,.4);transform:translateY(16px) scale(.98);transition:.28s}
+.pmodal.open .pmodal-box{transform:none}
+.pmodal-close{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border:none;border-radius:50%;background:rgba(255,255,255,.9);color:var(--azul);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(8,32,60,.2);transition:.2s}
+.pmodal-close:hover{background:var(--azul);color:#fff}
+.pmodal-media{height:230px;background:var(--cinza);overflow:hidden;border-radius:20px 20px 0 0}
+.pmodal-media img{width:100%;height:100%;object-fit:cover}
+.pmodal-body{padding:24px 26px 28px}
+.pmodal-cat{display:inline-block;font-family:'Sora';font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ciano,#29B6E8);margin-bottom:8px}
+.pmodal-body h3{font-size:1.4rem;margin-bottom:10px}
+.pmodal-desc{color:#4a6072;font-size:.95rem;margin-bottom:18px}
+.pmodal-body .specs{margin-bottom:18px}
+.pmodal-price{font-family:'Sora';font-weight:700;font-size:1.25rem;color:var(--azul-profundo);margin-bottom:18px}
+.pmodal-price.consulta{font-size:1.05rem;color:var(--azul)}
+#pmWa{width:100%}
 
 /* DRAWER CARRINHO */
 .overlay{position:fixed;inset:0;background:rgba(8,32,60,.55);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.3s;z-index:1100}
@@ -269,6 +291,7 @@ footer ul a{font-size:.92rem;transition:.2s}footer ul a:hover{color:var(--ciano)
     <div class="filters" id="filters" role="tablist" aria-label="Filtrar por categoria">
       <button class="chip active" data-cat="all">Todos</button>
       <button class="chip" data-cat="Tratamento de Água">Tratamento de Água</button>
+      <button class="chip" data-cat="Osmose Reversa">Osmose Reversa</button>
       <button class="chip" data-cat="Hemodiálise">Hemodiálise</button>
       <button class="chip" data-cat="Dosagem">Dosagem</button>
       <button class="chip" data-cat="Instrumentação">Instrumentação</button>
@@ -330,6 +353,24 @@ footer ul a{font-size:.92rem;transition:.2s}footer ul a:hover{color:var(--ciano)
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.2.2-.35.2-.65.05-1.75-.85-2.9-1.55-4.05-3.5-.3-.55.3-.5.9-1.7.1-.2.05-.4-.05-.55-.1-.15-.65-1.55-.9-2.15-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.1-.75.35-.25.3-1 .95-1 2.35s1.05 2.7 1.2 2.9c.15.2 2.05 3.15 5 4.4 1.85.8 2.6.85 3.55.7.55-.05 1.7-.7 1.95-1.35.25-.65.25-1.2.15-1.35-.1-.1-.3-.2-.6-.3M12 21.5a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.95.95-3.45-.25-.35A9.45 9.45 0 1 1 12 21.5m0-20.5A11 11 0 0 0 2.6 17.5L1 23l5.65-1.5A11 11 0 1 0 12 1"/></svg>
 </a>
 
+<!-- MODAL DETALHES -->
+<div class="pmodal" id="pmodal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+  <div class="pmodal-box" role="document">
+    <button class="pmodal-close" id="pmClose" aria-label="Fechar detalhes">&times;</button>
+    <div class="pmodal-media"><img id="pmImg" src="" alt=""></div>
+    <div class="pmodal-body">
+      <span class="pmodal-cat" id="pmCat"></span>
+      <h3 id="pmTitle"></h3>
+      <p class="pmodal-desc" id="pmDesc"></p>
+      <ul class="specs" id="pmSpecs"></ul>
+      <div class="pmodal-price" id="pmPrice"></div>
+      <a class="btn btn-primary" id="pmWa" href="#" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15-.2.3-.75.95-.9 1.15-.2.2-.35.2-.65.05-1.75-.85-2.9-1.55-4.05-3.5-.3-.55.3-.5.9-1.7.1-.2.05-.4-.05-.55-.1-.15-.65-1.55-.9-2.15-.25-.55-.5-.5-.65-.5h-.55c-.2 0-.5.1-.75.35-.25.3-1 .95-1 2.35s1.05 2.7 1.2 2.9c.15.2 2.05 3.15 5 4.4 1.85.8 2.6.85 3.55.7.55-.05 1.7-.7 1.95-1.35.25-.65.25-1.2.15-1.35-.1-.1-.3-.2-.6-.3M12 21.5a9.4 9.4 0 0 1-4.8-1.3l-.35-.2-3.55.95.95-3.45-.25-.35A9.45 9.45 0 1 1 12 21.5m0-20.5A11 11 0 0 0 2.6 17.5L1 23l5.65-1.5A11 11 0 1 0 12 1"/></svg>
+        Pedir orçamento no WhatsApp</a>
+    </div>
+  </div>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
@@ -382,7 +423,7 @@ var PRODUCTS=[
    desc:"Monitoramento contínuo da condutividade da água tratada, com saída para automação.",
    specs:[["Faixa","0 – 2.000 µS/cm"],["Alimentação","220 V"],["Saída","4 – 20 mA"]],
    preco:2450.00},
-  {id:"osmose-reversa",nome:"Sistema de Osmose Reversa",cat:"Tratamento de Água",img:"assets/osmose-skid.webp",
+  {id:"osmose-reversa",nome:"Sistema de Osmose Reversa",cat:"Osmose Reversa",img:"assets/osmose-skid.webp",
    desc:"Skid em aço inox com membranas de alta rejeição, bombas e instrumentação para água ultrapura.",
    specs:[["Estrutura","Skid inox"],["Membranas","Alta rejeição"],["Operação","Contínua"]],
    preco:null},
@@ -398,14 +439,26 @@ var PRODUCTS=[
    desc:"Pré-tratamento com remoção de cloro, sabor, odor e sólidos suspensos antes da osmose.",
    specs:[["Mídia","Carvão ativado + multimídia"],["Tanque","Pressurizado"],["Retrolavagem","Sim"]],
    preco:null},
-  {id:"osmose-portatil",nome:"Osmose Reversa Portátil",cat:"Hemodiálise",img:"assets/manutencao.png",
+  {id:"osmose-portatil",nome:"Osmose Reversa Portátil",cat:"Osmose Reversa",img:"assets/manutencao.png",
    desc:"Unidade compacta de osmose para hemodiálise e contingência, fácil de transportar.",
    specs:[["Uso","Hemodiálise / backup"],["Formato","Portátil"],["Conexão","Rápida"]],
    preco:null},
   {id:"kit-midias",nome:"Kit de Mídias Filtrantes",cat:"Tratamento de Água",img:"assets/produto-camada5.png",
    desc:"Conjunto de mídias para reposição: carvão ativado, areia e resina para tratamento de água.",
    specs:[["Composição","Carvão + areia + resina"],["Uso","Reposição"],["Embalagem","Sacos técnicos"]],
-   preco:340.00}
+   preco:340.00},
+  {id:"bomba-osmose-ap",nome:"Bomba de Osmose Reversa (Alta Pressão)",cat:"Osmose Reversa",img:"assets/equip-01.png",
+   desc:"Bomba multiestágio de alta pressão para alimentação de membranas de osmose reversa, garantindo fluxo e rejeição estáveis.",
+   specs:[["Tipo","Multiestágio"],["Aplicação","Alimentação de membranas"],["Pressão","Alta"]],
+   preco:null},
+  {id:"membranas-or",nome:"Membranas de Osmose Reversa",cat:"Osmose Reversa",img:"assets/osmose-skid.webp",
+   desc:"Membranas enroladas em espiral para reposição e retrofit de sistemas de osmose reversa, com alta rejeição de sais.",
+   specs:[["Tipo","Enroladas em espiral"],["Uso","Reposição / retrofit"],["Rejeição","Alta"]],
+   preco:null},
+  {id:"resinas-troca-ionica",nome:"Resinas (Troca Iônica / Abrandadora)",cat:"Tratamento de Água",img:"assets/produto-camada5.png",
+   desc:"Resinas para desmineralização e abrandamento: catiônica, aniônica e abrandadora, para reposição periódica dos leitos.",
+   specs:[["Tipos","Catiônica, Aniônica, Abrandadora"],["Uso","Desmineralização e abrandamento"],["Reposição","Periódica"]],
+   preco:null}
 ];
 
 var WA_NUMBER="5567992550660";
@@ -417,6 +470,7 @@ try{cart=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch(e){cart={};}
 function saveCart(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(cart));}catch(e){}}
 function findProduct(id){for(var i=0;i<PRODUCTS.length;i++){if(PRODUCTS[i].id===id)return PRODUCTS[i];}return null;}
 function fmt(v){return "R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");}
+function catSlug(c){return c.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 
 /* ===== RENDER GRID ===== */
 var pgrid=document.getElementById("pgrid"),resultInfo=document.getElementById("resultInfo");
@@ -437,7 +491,7 @@ function renderGrid(){
     var addLabel=p.preco==null?"Adicionar (orçamento)":"Adicionar ao carrinho";
     var specs=p.specs.map(function(s){return '<li><span class="k">'+s[0]+'</span><span class="v">'+s[1]+'</span></li>';}).join("");
     return '<article class="pcard">'+
-      '<div class="pimg"><img src="'+p.img+'" alt="'+p.nome+'" loading="lazy"><span class="ptag">'+p.cat+'</span></div>'+
+      '<div class="pimg"><img src="'+p.img+'" alt="'+p.nome+'" loading="lazy"><span class="ptag ptag--'+catSlug(p.cat)+'">'+p.cat+'</span></div>'+
       '<div class="pbody">'+
         '<h3>'+p.nome+'</h3>'+
         '<p class="pdesc">'+p.desc+'</p>'+
@@ -446,7 +500,7 @@ function renderGrid(){
         '<div class="pactions">'+
           '<button class="btn btn-primary btn-sm" data-add="'+p.id+'" aria-label="'+addLabel+' - '+p.nome+'">'+
             '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Adicionar</button>'+
-          '<a class="btn btn-outline btn-sm" href="https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent("Olá! Quero ver detalhes do produto: "+p.nome)+'" target="_blank" rel="noopener" aria-label="Ver detalhes de '+p.nome+' no WhatsApp">Detalhes</a>'+
+          '<button class="btn btn-outline btn-sm" data-details="'+p.id+'" aria-label="Ver detalhes de '+p.nome+'">Detalhes</button>'+
         '</div>'+
       '</div>'+
     '</article>';
@@ -464,6 +518,29 @@ document.getElementById("filters").addEventListener("click",function(e){
 });
 document.getElementById("search").addEventListener("input",function(){curSearch=this.value;renderGrid();});
 document.getElementById("searchBtn").addEventListener("click",function(){var s=document.getElementById("search");curSearch=s.value;renderGrid();s.focus();});
+
+/* ===== MODAL DETALHES ===== */
+var pmodal=document.getElementById("pmodal"),pmClose=document.getElementById("pmClose"),_pmLast=null;
+function openDetails(id){
+  var p=findProduct(id);if(!p)return;
+  document.getElementById("pmImg").src=p.img;
+  document.getElementById("pmImg").alt=p.nome;
+  document.getElementById("pmCat").textContent=p.cat;
+  document.getElementById("pmTitle").textContent=p.nome;
+  document.getElementById("pmDesc").textContent=p.desc;
+  document.getElementById("pmSpecs").innerHTML=p.specs.map(function(s){return '<li><span class="k">'+s[0]+'</span><span class="v">'+s[1]+'</span></li>';}).join("");
+  var pr=document.getElementById("pmPrice");
+  if(p.preco==null){pr.textContent="Sob consulta";pr.className="pmodal-price consulta";}
+  else{pr.textContent=fmt(p.preco);pr.className="pmodal-price";}
+  document.getElementById("pmWa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Olá! Quero orçamento do produto: "+p.nome);
+  pmodal.classList.add("open");pmodal.setAttribute("aria-hidden","false");
+  _pmLast=document.activeElement;pmClose.focus();
+}
+function closeDetails(){pmodal.classList.remove("open");pmodal.setAttribute("aria-hidden","true");if(_pmLast)_pmLast.focus();}
+pmClose.addEventListener("click",closeDetails);
+pmodal.addEventListener("click",function(e){if(e.target===pmodal)closeDetails();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&pmodal.classList.contains("open"))closeDetails();});
+pgrid.addEventListener("click",function(e){var b=e.target.closest("[data-details]");if(b)openDetails(b.getAttribute("data-details"));});
 
 /* ===== CARRINHO ===== */
 function totalItems(){var n=0;for(var k in cart){n+=cart[k];}return n;}
